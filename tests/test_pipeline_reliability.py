@@ -49,6 +49,7 @@ def test_partial_and_all_failure(outputs, monkeypatch, usable):
     monkeypatch.setattr(pipeline.subprocess, 'run', run)
     result = pipeline.run_change_detector()
     assert result['exit_code'] == (0 if usable else 1)
+    assert result['failed_sources'] == [{'source': 'bad', 'error': '404'}]
     if usable:
         assert result['usable_sources'] == ['LangChain']
         assert result['failed_sources'][0]['error'] == '404'
