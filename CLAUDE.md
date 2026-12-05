@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 A Python project containing:
 
-1. **Three MCP Servers** for semantic documentation search (4,886-5,083 documents each)
+1. **Three MCP Servers** for semantic documentation search (counts vary by collection and refresh)
 2. **Data Pipeline** - ETL pipeline for documentation processing
 
 **Primary MCP Server Components**:
@@ -28,7 +28,7 @@ This repository contains **three separate MCP servers** with different capabilit
 
 ### platform-docs (platform_docs_server.py)
 - **Collection**: `platform-docs`
-- **Documents**: 5,083 pages (latest documentation)
+- **Documents**: historical baseline: 5,083 pages on 2026-02-26; query list_sources for current counts
 - **Embedding**: OpenAI text-embedding-3-small (1536d)
 - **Sources**: Anthropic, LangChain, Prefect, FastMCP, McpProtocol, PydanticAI, Temporal, Zep
 - **Key Feature**: Latest documentation with better conceptual abstraction
@@ -36,7 +36,7 @@ This repository contains **three separate MCP servers** with different capabilit
 
 ### platform-docs-free (platform_docs_fastembed_server.py)
 - **Collection**: `platform-docs-fastembed`
-- **Documents**: 5,083 pages (same corpus as platform-docs)
+- **Documents**: historical baseline: 5,083 pages on 2026-02-26; verify each collection independently
 - **Embedding**: FastEmbed BAAI/bge-small-en-v1.5 (384d)
 - **Key Feature**: No OpenAI API key required (free)
 - **Performance**: Better at matching literal query intent for practical tutorials
@@ -75,10 +75,10 @@ cp .env.example .env
 # Original qdrant-docs server (4,886 docs, OpenAI embeddings)
 uv run python mcp_server.py
 
-# Platform-docs server (5,083 docs, OpenAI embeddings, latest)
+# Platform-docs server (OpenAI embeddings; counts vary)
 uv run python platform_docs_server.py
 
-# Platform-docs-free server (5,083 docs, FastEmbed, no API key required)
+# Platform-docs-free server (FastEmbed, no API key required)
 uv run python platform_docs_fastembed_server.py
 
 # HTTP server for local testing (works with any server)
@@ -183,7 +183,7 @@ uv run python scripts/sync_to_qdrant.py --rollback platform-docs-2026-02-12-11-5
 ### Cost Analysis
 
 **Typical Incremental Run** (3 sources changed, 20 pages):
-- Full pipeline cost: 5,083 pages × $0.00002 = $0.148
+- Full pipeline cost: historical 5,083 pages × $0.00002 ≈ $0.102 (illustrative estimate)
 - Incremental cost: 20 pages × $0.00002 = $0.0004
 - **Savings: $0.1476 (99.7%)**
 
@@ -384,13 +384,13 @@ Available server endpoints:
 ### Choosing Between MCP Servers
 
 **Use `platform-docs`** (OpenAI embeddings) when:
-- You need the latest documentation (5,083 pages)
+- You need the documentation in the last successful collection refresh
 - You want better conceptual/semantic abstraction
 - You have an OpenAI API key available
 - Cost is not a primary concern
 
 **Use `platform-docs-free`** (FastEmbed) when:
-- You need the latest documentation (5,083 pages)
+- You need the documentation in the last successful collection refresh
 - You prefer literal/practical query matching
 - You want to avoid OpenAI API costs
 - You need to work offline or without API keys
@@ -472,3 +472,6 @@ uv run python scripts/run_pipeline.py --mode incremental
 - **[docs-incremental-processor skill](.claude/skills/docs-incremental-processor/SKILL.md)** - Page-level delta detection & deduplication
 - **[docs-qdrant-sync skill](.claude/skills/docs-qdrant-sync/SKILL.md)** - Batch upsert/delete with snapshot management
 - **[docs-pipeline-orchestrator skill](.claude/skills/docs-pipeline-orchestrator/SKILL.md)** - 3-agent pipeline orchestration
+
+
+Quality checks: `uv run python scripts/assess_mcp_quality.py --baseline tests/fixtures/corpus-baseline-2026-02-26.v1.json` performs read-only live queries. The baseline is dated evidence, not a current service guarantee. Freshness uses successful collection-specific operational records in UTC (legacy naive timestamps are interpreted as UTC). Cross-model overlap is diagnostic. Ordinary `uv run python -m pytest` mocks service boundaries; live integration tests require `--live`.

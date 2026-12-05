@@ -9,6 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Quality evidence (2026-12-05)
+
+- Version historical corpus counts in a dated baseline with `--baseline` overrides.
+- Sample all paginated points reproducibly, fail empty samples, and assess successful freshness separately per collection in UTC.
+- Treat cross-model overlap as diagnostic and verify MCP responses offline, including errors and fallback filtering.
+
 ### Uploader (2026-12-05)
 
 - Select OpenAI or FastEmbed, validate collection vectors before initialization (also in dry runs), and skip hidden files/directories.
