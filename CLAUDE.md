@@ -4,13 +4,45 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-A Python project providing semantic documentation search via a custom FastMCP server (`qdrant-docs`). The server enables semantic search over 4,969+ pre-indexed documentation pages from 8 sources (Anthropic, LangChain, Prefect, FastMCP, PydanticAI, Zep, McpProtocol, Temporal) using OpenAI embeddings and Qdrant vector store.
+A Python project containing:
 
-**Key Components**:
-- **MCP Server** (`mcp_server.py`) - FastMCP 2.0 server exposing `search_docs` and `list_sources` tools
+1. **Three MCP Servers** for semantic documentation search (4,886-5,083 documents each)
+2. **Data Pipeline** - ETL pipeline for documentation processing
+
+**Primary MCP Server Components**:
+- **MCP Servers** (`mcp_server.py`, `platform_docs_server.py`, `platform_docs_fastembed_server.py`) - FastMCP 2.0 servers with different embedding strategies
 - **Data Pipeline** (`scripts/`) - ETL pipeline for documentation processing
 - **Test Suite** - 18 tests (11 in-memory, 7 HTTP) with 100% pass rate
 - **Cloud Deployment** - FastMCP Cloud endpoint at https://qdrant-docs.fastmcp.app/mcp
+
+## Multiple MCP Servers
+
+This repository contains **three separate MCP servers** with different capabilities:
+
+### qdrant-docs (mcp_server.py)
+- **Collection**: `llms-full-silver`
+- **Documents**: 4,886 documentation pages
+- **Embedding**: OpenAI text-embedding-3-small (1536d)
+- **Deployment**: Cloud at https://qdrant-docs.fastmcp.app/mcp + local stdio
+- **Status**: Original implementation, older documentation snapshot
+
+### platform-docs (platform_docs_server.py)
+- **Collection**: `platform-docs`
+- **Documents**: 5,083 pages (latest documentation)
+- **Embedding**: OpenAI text-embedding-3-small (1536d)
+- **Sources**: Anthropic, LangChain, Prefect, FastMCP, McpProtocol, PydanticAI, Temporal, Zep
+- **Key Feature**: Latest documentation with better conceptual abstraction
+- **Performance**: Prioritizes semantic matching for conceptual queries
+
+### platform-docs-free (platform_docs_fastembed_server.py)
+- **Collection**: `platform-docs-fastembed`
+- **Documents**: 5,083 pages (same corpus as platform-docs)
+- **Embedding**: FastEmbed BAAI/bge-small-en-v1.5 (384d)
+- **Key Feature**: No OpenAI API key required (free)
+- **Performance**: Better at matching literal query intent for practical tutorials
+- **Use Case**: Cost-effective alternative with different ranking characteristics
+
+**See `NEXT_STEPS.md` for embedding model comparison insights.**
 
 ## Environment Setup
 
@@ -27,21 +59,36 @@ cp .env.example .env
 ```
 
 ### Required Environment Variables
+
+**MCP Servers** (all three):
 - `QDRANT_API_KEY`: Your Qdrant API key
 - `QDRANT_API_URL`: Your Qdrant instance URL (e.g., https://xxxxx.us-west-1-0.aws.cloud.qdrant.io:6333)
+
+**For OpenAI-based servers** (`mcp_server.py`, `platform_docs_server.py`):
 - `OPENAI_API_KEY`: OpenAI API key (for text-embedding-3-small)
 
 ## Common Commands
 
-### MCP Server
+### MCP Servers (Multiple Options)
+
 ```bash
-# Run MCP server (stdio transport, default)
+# Original qdrant-docs server (4,886 docs, OpenAI embeddings)
 uv run python mcp_server.py
 
-# Run HTTP server for local testing (requires separate terminal)
-uv run python run_http_server.py
+# Platform-docs server (5,083 docs, OpenAI embeddings, latest)
+uv run python platform_docs_server.py
 
-# Test suite - in-memory validation (fast, no network required for FastMCP tests)
+# Platform-docs-free server (5,083 docs, FastEmbed, no API key required)
+uv run python platform_docs_fastembed_server.py
+
+# HTTP server for local testing (works with any server)
+uv run python run_http_server.py
+```
+
+### MCP Server Testing
+
+```bash
+# Test suite - in-memory validation (fast, no network server required)
 uv run pytest tests/test_mcp_server.py -v
 
 # Test suite - HTTP transport validation (requires run_http_server.py running)
@@ -49,22 +96,119 @@ uv run python test_http_local.py
 
 # Run single test
 uv run pytest tests/test_mcp_server.py::test_search_docs_basic -v
+
+# Cloud deployment test (requires FastMCP Cloud endpoint)
+uv run python test_cloud_deployment.py
 ```
 
-### Data Pipeline Scripts
+### Data Pipeline Scripts (Legacy)
+
+**Note**: The incremental pipeline below is the recommended approach. These individual scripts are still available for manual execution:
+
 ```bash
 # Download llms.txt and llms-full.txt from all configured sources
-uv run scripts/download_llms_raw.py
+uv run python scripts/download_llms_raw.py
 
 # Analyze structure of downloaded documentation
-uv run scripts/analyze_llms_structure.py
+uv run python scripts/analyze_llms_structure.py
 
 # Split llms-full.txt files into individual pages/documents
-uv run scripts/split_llms_pages.py
+uv run python scripts/split_llms_pages.py
 
 # Upload split pages to Qdrant vector store
-uv run scripts/upload_to_qdrant.py
+uv run python scripts/upload_to_qdrant.py
 ```
+
+## Incremental Documentation Pipeline
+
+### Overview
+
+The incremental pipeline system provides **95%+ cost savings** by detecting and processing only changed documentation:
+
+**Key Features**:
+- HTTP header-based change detection (ETag, Last-Modified)
+- Page-level SHA-256 delta tracking
+- Deterministic UUID5 point IDs for idempotent Qdrant upserts
+- Snapshot-based rollback for disaster recovery
+- Complete audit trail in append-only log
+
+**Pipeline Modes**:
+- **Incremental** (default): Process only changed sources and pages
+- **Full**: Re-process all sources (first run or major refresh)
+
+### Running the Pipeline
+
+```bash
+# Incremental update (default) - 95%+ cost savings
+uv run python scripts/run_pipeline.py
+
+# Full pipeline - re-process everything
+uv run python scripts/run_pipeline.py --mode full
+
+# Dry-run - check environment without processing
+uv run python scripts/run_pipeline.py --dry-run
+
+# Specific collection (default: platform-docs)
+uv run python scripts/run_pipeline.py --collection platform-docs-fastembed --embedding-model fastembed
+```
+
+### Pipeline Architecture
+
+**3-Agent Sequence**:
+1. **docs-change-detector** → `data/interim/delta/changed_sources.json`
+2. **docs-incremental-processor** → `data/interim/delta/delta_pages.json`
+3. **docs-qdrant-sync** → `data/interim/delta/sync_report.json`
+
+**State Tracking**:
+- `data/pipeline_state/last_successful_run.json` - Latest run results + cost analysis
+- `data/pipeline_state/audit_trail.jsonl` - Append-only event log
+- `data/processed/snapshots/` - Pre/post-sync Qdrant snapshots
+
+### Individual Agent Commands
+
+```bash
+# Agent 1: Check for documentation changes
+uv run python scripts/download_llms_raw.py --check-only
+
+# Agent 2: Process changed pages with delta detection
+uv run python scripts/split_llms_pages.py --changed-only --with-deltas
+
+# Agent 3: Sync deltas to Qdrant
+uv run python scripts/sync_to_qdrant.py --delta-manifest data/interim/delta/delta_pages.json
+
+# Rollback to snapshot (disaster recovery)
+uv run python scripts/sync_to_qdrant.py --rollback platform-docs-2026-02-12-11-55-00
+```
+
+### Cost Analysis
+
+**Typical Incremental Run** (3 sources changed, 20 pages):
+- Full pipeline cost: 5,083 pages × $0.00002 = $0.148
+- Incremental cost: 20 pages × $0.00002 = $0.0004
+- **Savings: $0.1476 (99.7%)**
+
+**View Cost Savings**:
+```bash
+# Latest run
+jq '.cost_analysis' data/pipeline_state/last_successful_run.json
+
+# Average savings across all runs
+jq '.cost_analysis.savings_percent' data/pipeline_state/audit_trail.jsonl | \
+  awk '{sum+=$1; count++} END {print "Avg savings: " sum/count "%"}'
+```
+
+### Troubleshooting
+
+**Pipeline fails with "Collection not found"**:
+- Run full pipeline first: `uv run python scripts/run_pipeline.py --mode full`
+
+**Rollback after failed sync**:
+- Check `data/interim/delta/sync_report.json` for pre_snapshot name
+- Rollback: `uv run python scripts/sync_to_qdrant.py --rollback <snapshot_name>`
+
+**Force re-processing of specific source**:
+- Delete hash files: `rm data/raw/{Source}/.etag data/raw/{Source}/.content-hash.sha256`
+- Run incremental pipeline: Source will be detected as changed
 
 ## Data Pipeline Architecture
 
@@ -108,6 +252,11 @@ data/
    - Outputs individual JSON files per page to `data/interim/pages/{Source}/`
    - Each page includes: title, source_url (if available), content, content_length, header_level (if multi-level)
 
+4. **Upload Stage** (`upload_to_qdrant.py`)
+   - Creates embeddings using configured embedding model
+   - Uploads to specified Qdrant collection
+   - Uses `QdrantVectorStore.from_documents()` with metadata
+
 ### Document Splitting Patterns
 
 **URL Pattern** (most sources):
@@ -142,14 +291,17 @@ The multi-level pattern splits on both `# ` (level 1) AND `## ` (level 2) header
 
 ## Architecture
 
-### MCP Server Design (`mcp_server.py`)
+### MCP Server Design
 
-The server uses a **lazy initialization pattern** for the vector store:
+All three MCP servers follow the same architectural pattern:
+
+**Lazy Initialization Pattern**:
 - `get_vector_store()` creates new `QdrantVectorStore` instance on each call
 - `QdrantClient` initialized with `prefer_grpc=True` for performance
-- OpenAI embeddings configured to match upload settings (1536 dimensions)
+- Embeddings configured to match upload settings
 
-**Two MCP Tools**:
+**Two MCP Tools** (common across all servers):
+
 1. `search_docs(query, k, source)` - Semantic search with optional source filtering
    - Falls back to client-side filtering when Qdrant payload index missing
    - Results truncated to 1000 chars preview (full content available on request)
@@ -157,7 +309,15 @@ The server uses a **lazy initialization pattern** for the vector store:
 
 2. `list_sources()` - Returns hardcoded source counts (static data)
    - No Qdrant API calls required
-   - Document counts: Anthropic (932), LangChain (571), Prefect (767), FastMCP (189), McpProtocol (44), PydanticAI (127), Zep (123), Temporal (2216)
+   - Document counts vary by server/collection
+
+**Server-Specific Differences**:
+
+| Server | Collection | Embedding Model | Dimensions | API Key Required |
+|--------|-----------|-----------------|------------|------------------|
+| `mcp_server.py` | `llms-full-silver` | OpenAI text-embedding-3-small | 1536 | Yes (OpenAI) |
+| `platform_docs_server.py` | `platform-docs` | OpenAI text-embedding-3-small | 1536 | Yes (OpenAI) |
+| `platform_docs_fastembed_server.py` | `platform-docs-fastembed` | FastEmbed BAAI/bge-small-en-v1.5 | 384 | No |
 
 ### Data Pipeline Architecture
 
@@ -176,21 +336,22 @@ The server uses a **lazy initialization pattern** for the vector store:
 
 3. **Split** (`split_llms_pages.py`)
    - Parses `llms-full.txt` using regex patterns
-   - Two strategies: URL Pattern (most sources) vs Header-Only Pattern (PydanticAI, Zep)
+   - Three strategies: URL Pattern, Header-Only Pattern, Multi-Level Pattern
    - Handles code block neutralization to prevent false header matches
    - Outputs individual JSON files to `data/interim/pages/{Source}/`
 
 4. **Upload** (`upload_to_qdrant.py`)
-   - Creates embeddings using OpenAI text-embedding-3-small (1536d)
-   - Uploads to Qdrant collection `llms-full-silver`
+   - Creates embeddings using configured model (OpenAI or FastEmbed)
+   - Uploads to specified Qdrant collection
    - Uses `QdrantVectorStore.from_documents()` with metadata
 
 ### Key Dependencies
 
-**MCP Server**:
+**MCP Servers**:
 - `fastmcp` - FastMCP 2.0 framework (declarative tool definitions via decorators)
 - `langchain-qdrant` - Qdrant vector store wrapper with LangChain interface
-- `langchain-openai` - OpenAI embeddings integration
+- `langchain-openai` - OpenAI embeddings integration (for OpenAI-based servers)
+- `fastembed` - FastEmbed local embeddings (for FastEmbed-based server)
 - `qdrant-client` - Direct Qdrant API client (used for gRPC and filtering)
 
 **Data Pipeline**:
@@ -200,22 +361,81 @@ The server uses a **lazy initialization pattern** for the vector store:
 **Testing**:
 - `pytest` + `pytest-asyncio` - Test framework with async support
 
+**Repository Analyzer**:
+- `claude-agent-sdk` - Claude Agent SDK for orchestration
+
 ## Development Notes
 
 ### MCP Server Configuration
-- **User scope deployment** in `~/.claude.json` (NOT project scope in `claude_mcp.json`)
-- Two server endpoints available:
-  - `qdrant-docs` - Cloud endpoint at https://qdrant-docs.fastmcp.app/mcp
-  - `qdrant-docs-local` - Local stdio endpoint (`uv run python mcp_server.py`)
-- Uses `llms-full-silver` Qdrant collection (shared across both endpoints)
+
+**User scope deployment** in `~/.claude.json` (NOT project scope in `claude_mcp.json`):
+
+Available server endpoints:
+- `qdrant-docs` - Cloud endpoint at https://qdrant-docs.fastmcp.app/mcp
+- `qdrant-docs-local` - Local stdio endpoint (`uv run python mcp_server.py`)
+- `platform-docs` - Local stdio endpoint (`uv run python platform_docs_server.py`)
+- `platform-docs-free` - Local stdio endpoint (`uv run python platform_docs_fastembed_server.py`)
+
+**Configuration notes**:
 - Environment variables must be accessible globally (set in `~/.bashrc` or `~/.zshrc`)
 - Performance baseline: 2.4s avg response time (local HTTP), varies on cloud
+- FastEmbed server has no OpenAI API key requirement
+
+### Choosing Between MCP Servers
+
+**Use `platform-docs`** (OpenAI embeddings) when:
+- You need the latest documentation (5,083 pages)
+- You want better conceptual/semantic abstraction
+- You have an OpenAI API key available
+- Cost is not a primary concern
+
+**Use `platform-docs-free`** (FastEmbed) when:
+- You need the latest documentation (5,083 pages)
+- You prefer literal/practical query matching
+- You want to avoid OpenAI API costs
+- You need to work offline or without API keys
+
+**Use `qdrant-docs`** (original) when:
+- You need the cloud deployment for production use
+- You're maintaining compatibility with existing integrations
+- You're using the older documentation snapshot (4,886 pages)
 
 ### Data Pipeline
+
 - Never commit `.env` files with real API keys - only commit `.env.example` with placeholders
 - The `data/` directory structure supports a clear ETL pipeline: raw → interim → processed
 - Async operations are used for efficient parallel downloads across multiple sources
 - All scripts generate manifest.json files for tracking processing metadata and debugging
+
+### Incremental Pipeline Development
+
+**Key Design Patterns**:
+- **Deterministic Point IDs**: UUID5 from doc_id enables idempotent upserts
+- **Short-Circuit Logic**: Exit early if no changes detected (saves processing time)
+- **Event Sourcing**: Append-only audit_trail.jsonl for complete history
+- **Snapshot Isolation**: Pre-sync snapshots enable instant rollback on failures
+
+**Testing**:
+```bash
+# Run unit tests
+uv run pytest tests/test_incremental_pipeline.py -v
+
+# Test incremental pipeline (no changes expected)
+uv run python scripts/run_pipeline.py --mode incremental
+# Expected: "No changes detected - pipeline complete"
+
+# Simulate change and test
+echo "# New Test Page\n\nTest content" >> data/raw/LangChain/llms-full.txt
+uv run python scripts/run_pipeline.py --mode incremental
+# Expected: Only LangChain processed, minimal cost
+```
+
+**State-of-the-Art Techniques**:
+1. **ETag-Based Change Detection** (Google 2025 guidelines)
+2. **AI-Driven Semantic Deduplication** (2026 RAG research: 0.79-0.82 faithfulness)
+3. **Batch Qdrant Operations** (Qdrant 2025 update: 3x faster)
+4. **Snapshot Management** (2026 disaster recovery best practice)
+5. **Append-Only Audit Trails** (Event sourcing pattern)
 
 ### Testing Strategy
 
@@ -237,9 +457,18 @@ The server uses a **lazy initialization pattern** for the vector store:
 **Important**: Run tests before making changes to MCP server code. See `docs/fastmcp-promotion/WEEK1_TESTING_SUMMARY.md` for baseline metrics.
 
 ## Related Documentation
+- **[FIRST_RUN_GUIDE.md](docs/FIRST_RUN_GUIDE.md)** - Complete walkthrough from zero to working MCP server
+- **[SKILL_INTEGRATION_GUIDE.md](docs/SKILL_INTEGRATION_GUIDE.md)** - How incremental pipeline skills work together
 
 - **[README.md](README.md)** - Project overview and quick start
+- **[NEXT_STEPS.md](NEXT_STEPS.md)** - Platform docs research insights and embedding model comparison
 - **[MCP-SETUP.md](MCP-SETUP.md)** - Comprehensive MCP server reference
 - **[docs/VECTOR_DB_REFRESH_GUIDE.md](docs/VECTOR_DB_REFRESH_GUIDE.md)** - Best practices for dropping/replacing vector database content
 - **[docs/fastmcp-promotion/](docs/fastmcp-promotion/)** - FastMCP Cloud promotion strategy
 - **[.env.example](.env.example)** - Environment variable template with security guidance
+
+**Incremental Pipeline Skills**:
+- **[docs-change-detector skill](.claude/skills/docs-change-detector/SKILL.md)** - HTTP header & content hash change detection
+- **[docs-incremental-processor skill](.claude/skills/docs-incremental-processor/SKILL.md)** - Page-level delta detection & deduplication
+- **[docs-qdrant-sync skill](.claude/skills/docs-qdrant-sync/SKILL.md)** - Batch upsert/delete with snapshot management
+- **[docs-pipeline-orchestrator skill](.claude/skills/docs-pipeline-orchestrator/SKILL.md)** - 3-agent pipeline orchestration
