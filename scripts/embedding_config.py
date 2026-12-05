@@ -12,28 +12,40 @@ from dotenv import load_dotenv
 load_dotenv()
 
 
-def get_embeddings():
+def get_embeddings(model_type: str = "openai"):
     """
-    Initialize OpenAI text-embedding-3-small embeddings.
+    Initialize embedding model (OpenAI or FastEmbed).
+
+    Args:
+        model_type: Type of embedding model ("openai" or "fastembed")
 
     Returns:
-        OpenAIEmbeddings: Configured embedding model instance
+        Embedding model instance (OpenAIEmbeddings or FastEmbedEmbeddings)
 
     Raises:
-        ValueError: If OPENAI_API_KEY is not set in environment variables
+        ValueError: If OPENAI_API_KEY is not set (for OpenAI) or invalid model_type
     """
-    api_key = os.getenv("OPENAI_API_KEY")
-    if not api_key:
-        raise ValueError(
-            "OPENAI_API_KEY not found in environment variables. "
-            "Please add it to your .env file."
-        )
+    if model_type == "openai":
+        api_key = os.getenv("OPENAI_API_KEY")
+        if not api_key:
+            raise ValueError(
+                "OPENAI_API_KEY not found in environment variables. "
+                "Please add it to your .env file."
+            )
 
-    return OpenAIEmbeddings(
-        model="text-embedding-3-small",
-        openai_api_key=api_key,
-        dimensions=1536,  # Default dimension for text-embedding-3-small
-    )
+        from langchain_openai import OpenAIEmbeddings
+        return OpenAIEmbeddings(
+            model="text-embedding-3-small",
+            openai_api_key=api_key,
+            dimensions=1536,  # Default dimension for text-embedding-3-small
+        )
+    elif model_type == "fastembed":
+        from langchain_community.embeddings import FastEmbedEmbeddings
+        return FastEmbedEmbeddings(
+            model_name="BAAI/bge-small-en-v1.5",  # 384 dimensions
+        )
+    else:
+        raise ValueError(f"Invalid model_type: {model_type}. Must be 'openai' or 'fastembed'")
 
 
 if __name__ == "__main__":
