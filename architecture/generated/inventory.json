@@ -1513,7 +1513,7 @@
       ],
       "mcp_servers": [],
       "path": "scripts/document_architecture.py",
-      "sha256": "02d6b319216c085c82e816cda48d7263d7fbb50bed415b75772ea8ce785c4c85",
+      "sha256": "98c03e2098fb1db02714ed29a8bc026a3e7c1df9778b88e8bf88e70e7f2abdf0",
       "subprocess_calls": [],
       "symbols": [
         {

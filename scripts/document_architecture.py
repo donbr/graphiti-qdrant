@@ -571,7 +571,7 @@ def overview(data: dict) -> str:
         if constants:
             lines += [f"### {module['path']}", "", "```json",
                       json.dumps(constants, indent=2, sort_keys=True), "```", ""]
-    return "\n".join(lines) + "\n"
+    return "\n".join(lines).rstrip() + "\n"
 
 
 def render(root: Path) -> dict[str, str]:
