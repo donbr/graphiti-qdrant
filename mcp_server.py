@@ -4,6 +4,8 @@ Custom MCP server for Qdrant vector store with OpenAI embeddings.
 
 This MCP server allows Claude Code to semantically search the llms-full-silver
 collection using the same OpenAI text-embedding-3-small embeddings used during upload.
+
+Collection: llms-full-silver (4,886 documents)
 """
 
 import os

@@ -16,3 +16,14 @@ logs/
 *.log
 
 ra_*/
+
+# Removed components (prevent re-adding)
+.archive/
+main.py
+.claude/skills/lifesciences-*/
+src/cq14_temporal/
+.vscode/settings.json
+
+# Local operational records
+data/pipeline_state/
+.pytest_cache/
