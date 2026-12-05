@@ -603,7 +603,7 @@ uv run python scripts/skills/generate_first_run_guide.py --force
 
 **Input Dependencies:**
 - Requires CLAUDE.md, README.md, ARCHITECTURE.md
-- Optional: reports/SKILL_REVIEW_MASTER_REPORT.md
+- Optional: reports/SKILL_REVIEW_MASTER_REPORT.md (gitignored; omitted from the guide when absent)
 - Required: .claude/skills/*/SKILL.md files
 
 **Output Dependencies:**
@@ -613,6 +613,5 @@ uv run python scripts/skills/generate_first_run_guide.py --force
 
 ## See Also
 
-- **skill-reviewer**: Review team that generates input report
 - **docs-pipeline-orchestrator**: Uses SKILL_INTEGRATION_GUIDE.md as reference
 - **CLAUDE.md**: Primary source for environment setup, commands, architecture

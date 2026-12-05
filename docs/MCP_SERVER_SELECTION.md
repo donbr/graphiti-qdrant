@@ -148,7 +148,6 @@ Need latest documentation (7,423 pages)?
 2. 🥈 `platform_docs_server.py` - Good literal matching
 3. 🥉 `mcp_server.py` - Good literal matching (limited docs)
 
-**See [NEXT_STEPS.md](../NEXT_STEPS.md) for detailed embedding model comparison analysis.**
 
 ---
 
@@ -373,7 +372,6 @@ uv run python scripts/refresh_pipeline.py --collection platform-docs --embedding
 
 Having trouble choosing a server? Check:
 - [FAQ.md](FAQ.md) - Common questions and troubleshooting
-- [NEXT_STEPS.md](../NEXT_STEPS.md) - Embedding model comparison research
 
 ---
 

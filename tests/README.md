@@ -4,7 +4,7 @@ Run `uv run python -m pytest` for offline tests. Embedding and Qdrant dependenci
 
 Run `uv run python -m pytest --live -m live` for specifically marked service checks, or `uv run python -m pytest --live tests/test_mcp_server.py tests/test_http_local.py tests/test_cloud_deployment.py` for legacy service suites. These commands require configured services and credentials; publication does not run them.
 
-The reports below and in `reports/` are historical evidence, not fresh publication results.
+The reports below are historical evidence, not fresh publication results.
 
 ---
 
@@ -279,7 +279,7 @@ uv run pytest tests/ -m e2e -v
 
 ## Baseline Metrics
 
-**From initial testing** (Week 1, documented in `docs/fastmcp-promotion/WEEK1_TESTING_SUMMARY.md`):
+**From initial testing** (Week 1):
 
 ### In-Memory Tests
 - **Total tests**: 11
@@ -455,7 +455,6 @@ open htmlcov/index.html
 ## See Also
 
 - **[CONTRIBUTING.md](../CONTRIBUTING.md)** - Testing guidelines for contributors
-- **[docs/fastmcp-promotion/WEEK1_TESTING_SUMMARY.md](../docs/fastmcp-promotion/WEEK1_TESTING_SUMMARY.md)** - Baseline metrics
 - **[pytest documentation](https://docs.pytest.org/)** - pytest framework guide
 
 ---

@@ -4,7 +4,7 @@ In-memory tests for qdrant-docs MCP server.
 These tests run BEFORE cloud deployment to validate logic locally.
 They use FastMCP's in-memory Client for zero-latency testing.
 
-Test Strategy (from FASTMCP_CLOUD_PROMOTION_STRATEGY_V1.md):
+Test Strategy:
 - 80% of tests should be in-memory (fast, deterministic)
 - 15% should be local HTTP (network behavior)
 - 5% should be cloud preview (final validation)

@@ -11,7 +11,7 @@ You have **two options** for configuring the Qdrant MCP server with Claude Code:
 | **Scope** | Only this project | All Claude Code sessions |
 | **Configuration file** | `.claude/mcp.json` (in project) | `~/.claude/mcp.json` (user home) |
 | **Availability** | Only when working in `/home/donbr/graphiti-qdrant` | Everywhere |
-| **Setup command** | `./scripts/add_to_claude_code_project.sh` | `./scripts/add_to_claude_code.sh` |
+| **Setup command** | `claude mcp add --scope project` | `claude mcp add --scope user` |
 | **Dependencies** | Uses project's uv environment | Uses project's uv environment |
 | **Environment vars** | From project's `.env` | From project's `.env` |
 | **Best for** | Isolated project work | Frequent doc searches across projects |
@@ -33,9 +33,11 @@ You have **two options** for configuring the Qdrant MCP server with Claude Code:
 
 ### Option A: Project-Specific (Recommended)
 
-1. **Run the setup script:**
+1. **Add the server (run from the project root, with `.env` values exported):**
    ```bash
-   ./scripts/add_to_claude_code_project.sh
+   claude mcp add qdrant-docs --scope project \
+     -e QDRANT_API_URL="$QDRANT_API_URL" -e QDRANT_API_KEY="$QDRANT_API_KEY" -e OPENAI_API_KEY="$OPENAI_API_KEY" \
+     -- uv run --directory "$PWD" python "$PWD/mcp_server.py"
    ```
 
 2. **Verify the configuration:**
@@ -73,9 +75,11 @@ You have **two options** for configuring the Qdrant MCP server with Claude Code:
 
 ### Option B: Global Configuration
 
-1. **Run the setup script:**
+1. **Add the server (run from the project root, with `.env` values exported):**
    ```bash
-   ./scripts/add_to_claude_code.sh
+   claude mcp add qdrant-docs --scope user \
+     -e QDRANT_API_URL="$QDRANT_API_URL" -e QDRANT_API_KEY="$QDRANT_API_KEY" -e OPENAI_API_KEY="$OPENAI_API_KEY" \
+     -- uv run --directory "$PWD" python "$PWD/mcp_server.py"
    ```
 
 2. **Verify the configuration:**
@@ -102,7 +106,9 @@ You have **two options** for configuring the Qdrant MCP server with Claude Code:
 1. The `.claude/mcp.json` file already exists (checked into git)
 2. Run the global setup:
    ```bash
-   ./scripts/add_to_claude_code.sh
+   claude mcp add qdrant-docs --scope user \
+        -e QDRANT_API_URL="$QDRANT_API_URL" -e QDRANT_API_KEY="$QDRANT_API_KEY" -e OPENAI_API_KEY="$OPENAI_API_KEY" \
+        -- uv run --directory "$PWD" python "$PWD/mcp_server.py"
    ```
 3. Now you have BOTH configurations (project-specific takes precedence when in this project)
 

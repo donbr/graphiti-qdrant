@@ -60,7 +60,7 @@ fastmcp deploy mcp_server.py
 uv run python tests/test_cloud_deployment.py
 ```
 
-**See [docs/fastmcp-promotion/DEPLOYMENT_GUIDE.md](fastmcp-promotion/DEPLOYMENT_GUIDE.md) for detailed instructions.**
+**See [DEPLOYMENT_GUIDE.md](DEPLOYMENT_GUIDE.md) for detailed instructions.**
 
 ---
 
@@ -124,7 +124,6 @@ nano ~/.claude.json
 | **Best For** | Conceptual queries | Literal/practical queries |
 | **Quality** | Excellent semantic understanding | Good, different ranking |
 
-**See [NEXT_STEPS.md](../NEXT_STEPS.md) for detailed embedding model comparison.**
 
 ---
 

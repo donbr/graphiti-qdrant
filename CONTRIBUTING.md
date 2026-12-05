@@ -130,8 +130,7 @@ graphiti-qdrant/
 │   ├── ARCHITECTURE.md             # System architecture overview
 │   ├── MCP_SERVER_SELECTION.md     # Server selection guide
 │   ├── PIPELINE_COMPARISON.md      # Pipeline comparison
-│   ├── FAQ.md                      # Frequently asked questions
-│   └── fastmcp-promotion/          # FastMCP Cloud promotion docs
+│   └── FAQ.md                      # Frequently asked questions
 │
 ├── data/                           # Data pipeline files (gitignored)
 │   ├── raw/                        # Downloaded documentation
