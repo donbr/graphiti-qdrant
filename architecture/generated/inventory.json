@@ -2623,7 +2623,7 @@
               "kind": "expression"
             }
           },
-          "line": 536,
+          "line": 538,
           "receiver": "parser",
           "symbol": "main"
         },
@@ -2644,7 +2644,7 @@
               "value": "Only run pre-flight checks"
             }
           },
-          "line": 543,
+          "line": 545,
           "receiver": "parser",
           "symbol": "main"
         },
@@ -2669,7 +2669,7 @@
               "kind": "expression"
             }
           },
-          "line": 548,
+          "line": 550,
           "receiver": "parser",
           "symbol": "main"
         },
@@ -2701,7 +2701,7 @@
               "kind": "expression"
             }
           },
-          "line": 554,
+          "line": 556,
           "receiver": "parser",
           "symbol": "main"
         }
@@ -2812,7 +2812,7 @@
       ],
       "mcp_servers": [],
       "path": "scripts/run_pipeline.py",
-      "sha256": "ec2a8ee6ee1761568da2d26033fcc9f9a3cacf23226703adf7e5ed71d9e808a4",
+      "sha256": "322537d3b698232dc25364fed829f734b8501fae82436134beffb8c2ffc8f764",
       "subprocess_calls": [
         {
           "assignment_candidates": [
@@ -2835,7 +2835,7 @@
         {
           "assignment_candidates": [
             {
-              "line": 188,
+              "line": 190,
               "value": {
                 "expression": "[PYTHON, 'scripts/split_llms_pages.py', '--with-deltas', '--force' if full else '--changed-only', '--sources', *changed_sources]",
                 "kind": "expression"
@@ -2847,13 +2847,13 @@
             "expression": "cmd",
             "kind": "expression"
           },
-          "line": 191,
+          "line": 193,
           "symbol": "run_incremental_processor"
         },
         {
           "assignment_candidates": [
             {
-              "line": 262,
+              "line": 264,
               "value": {
                 "expression": "[PYTHON, 'scripts/sync_to_qdrant.py', '--delta-manifest', delta_manifest_path, '--collection', collection_name, '--embedding-model', embedding_model]",
                 "kind": "expression"
@@ -2865,7 +2865,7 @@
             "expression": "cmd",
             "kind": "expression"
           },
-          "line": 269,
+          "line": 271,
           "symbol": "run_qdrant_sync"
         }
       ],
@@ -2893,7 +2893,7 @@
         {
           "decorators": [],
           "kind": "function",
-          "line": 174,
+          "line": 176,
           "mcp_tools": [],
           "name": "run_incremental_processor",
           "returns": "dict",
@@ -2903,7 +2903,7 @@
         {
           "decorators": [],
           "kind": "function",
-          "line": 246,
+          "line": 248,
           "mcp_tools": [],
           "name": "run_qdrant_sync",
           "returns": "dict",
@@ -2913,7 +2913,7 @@
         {
           "decorators": [],
           "kind": "function",
-          "line": 316,
+          "line": 318,
           "mcp_tools": [],
           "name": "execute_agent_sequence",
           "returns": "dict",
@@ -2923,7 +2923,7 @@
         {
           "decorators": [],
           "kind": "function",
-          "line": 388,
+          "line": 390,
           "mcp_tools": [],
           "name": "persist_pipeline_state",
           "returns": null,
@@ -2933,7 +2933,7 @@
         {
           "decorators": [],
           "kind": "function",
-          "line": 451,
+          "line": 453,
           "mcp_tools": [],
           "name": "run_pipeline",
           "returns": null,
@@ -2943,7 +2943,7 @@
         {
           "decorators": [],
           "kind": "function",
-          "line": 531,
+          "line": 533,
           "mcp_tools": [],
           "name": "main",
           "returns": null,

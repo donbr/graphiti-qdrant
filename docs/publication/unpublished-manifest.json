@@ -11,7 +11,7 @@
         "@@ -0,0 +1,333 @@"
       ],
       "final_sha256": "9b3250df221e4d8c52d02f203aa5cf2aaa82284369f975e815fd5b6ab6d175bc",
-      "disposition": "revised by approved correctness fixes or regenerated evidence"
+      "disposition": "revised by approved correctness fixes, whitespace normalization, or regenerated evidence"
     },
     {
       "path": ".claude/skills/docs-first-run-guide-generator/SKILL.md",
@@ -33,7 +33,7 @@
         "@@ -0,0 +1,456 @@"
       ],
       "final_sha256": "71ff779099f2b10e7664a9dc8164158ec50603ea2c4fb980db8b6eb5370b617c",
-      "disposition": "revised by approved correctness fixes or regenerated evidence"
+      "disposition": "revised by approved correctness fixes, whitespace normalization, or regenerated evidence"
     },
     {
       "path": ".claude/skills/docs-pipeline-orchestrator/SKILL.md",
@@ -44,7 +44,7 @@
         "@@ -0,0 +1,542 @@"
       ],
       "final_sha256": "e34f0fab441a7451a58abe83b0f4679df56952190a1cc27184d60d6eb6415a9a",
-      "disposition": "revised by approved correctness fixes or regenerated evidence"
+      "disposition": "revised by approved correctness fixes, whitespace normalization, or regenerated evidence"
     },
     {
       "path": ".claude/skills/docs-qdrant-sync/SKILL.md",
@@ -55,7 +55,7 @@
         "@@ -0,0 +1,537 @@"
       ],
       "final_sha256": "7274e6cfe5f2630c8f958e7f7353190c814ad73b38001ddd0edcf8c5df41073f",
-      "disposition": "revised by approved correctness fixes or regenerated evidence"
+      "disposition": "revised by approved correctness fixes, whitespace normalization, or regenerated evidence"
     },
     {
       "path": ".claude/skills/skill-reviewer/__init__.py",
@@ -152,7 +152,7 @@
         "@@ -15,4 +15,11 @@ data/processed"
       ],
       "final_sha256": "776af85b2071d382511925895a0b4bfefff37b5129629a41bfb64e6d9bf02d8b",
-      "disposition": "revised by approved correctness fixes or regenerated evidence"
+      "disposition": "revised by approved correctness fixes, whitespace normalization, or regenerated evidence"
     },
     {
       "path": "CHANGELOG.md",
@@ -163,7 +163,7 @@
         "@@ -0,0 +1,169 @@"
       ],
       "final_sha256": "5e18b5e4f4c63080c60e675d1438654e16a438347552dd8857eabb440cd4160a",
-      "disposition": "revised by approved correctness fixes or regenerated evidence"
+      "disposition": "revised by approved correctness fixes, whitespace normalization, or regenerated evidence"
     },
     {
       "path": "CLAUDE.md",
@@ -182,7 +182,7 @@
         "@@ -237,9 +457,18 @@ The server uses a **lazy initialization pattern** for the vector store:"
       ],
       "final_sha256": "ec693b164652d9ca0b046198109244f9dccd7ec9ae0e6fbe1841edabd2b23266",
-      "disposition": "revised by approved correctness fixes or regenerated evidence"
+      "disposition": "revised by approved correctness fixes, whitespace normalization, or regenerated evidence"
     },
     {
       "path": "CONTRIBUTING.md",
@@ -318,8 +318,8 @@
       "exists": true,
       "sha256": "34c4218ec37ed1994ebf139c8f4726cbdfbd5f369b37a94b33f42e0615167cfc",
       "hunks": [],
-      "final_sha256": "9f8208d4cca382c27abf68c51f8cbe4b4c6468e494b78e9490b2ddda53e61577",
-      "disposition": "revised by approved correctness fixes or regenerated evidence"
+      "final_sha256": "e2afb27493eea8785970c4f07af808344c66f0a82fb117679c333ce61c3c0bd4",
+      "disposition": "revised by approved correctness fixes, whitespace normalization, or regenerated evidence"
     },
     {
       "path": "architecture/generated/overview.md",
@@ -327,8 +327,8 @@
       "exists": true,
       "sha256": "585c63bac861a0e937cd18b05d8239ef763d8d1f2b205049faf3bdd07265a8f6",
       "hunks": [],
-      "final_sha256": "018879e13b4d4acfd33630403b935db72b3a5855753c2f5b98191841c11cdf5b",
-      "disposition": "revised by approved correctness fixes or regenerated evidence"
+      "final_sha256": "609b760690c7eacc14405620837cd93d7f6bc651e85bc7656880bef11f366150",
+      "disposition": "revised by approved correctness fixes, whitespace normalization, or regenerated evidence"
     },
     {
       "path": "architecture/generated/pipeline.mmd",
@@ -336,8 +336,8 @@
       "exists": true,
       "sha256": "b64d91c881e364d34d0b2d2f2446bd76801b6a0ce60314fcaec3fe1bad46bcfe",
       "hunks": [],
-      "final_sha256": "9d01d468b00421c893b8f3723435ff4a31f0ae85ae59d7437ecd2770f89d8ca4",
-      "disposition": "revised by approved correctness fixes or regenerated evidence"
+      "final_sha256": "5e50e7884787b205067358c366d97029c070b1473b9e8fc0d5a6be9c95495129",
+      "disposition": "revised by approved correctness fixes, whitespace normalization, or regenerated evidence"
     },
     {
       "path": "architecture/generated/source_scope.md",
@@ -411,8 +411,8 @@
       "hunks": [
         "@@ -0,0 +1,135 @@"
       ],
-      "final_sha256": "50c78bb04b6f79f385217d69ee05d5c0e1965f2be06676370827c3055d565691",
-      "disposition": "preserved"
+      "final_sha256": "46bb087ba90f2602c88ba1ac531a92694a2b0b1416eecfd10942f6e32750e3c5",
+      "disposition": "revised by approved correctness fixes, whitespace normalization, or regenerated evidence"
     },
     {
       "path": "docs/MCP_SERVER_SELECTION.md",
@@ -610,7 +610,7 @@
         "@@ -2,10 +2,10 @@"
       ],
       "final_sha256": "593c50546f6f06c3d3d7e9ee5d598dcf5e70bf67b1281e4fd6dd374697e1db01",
-      "disposition": "revised by approved correctness fixes or regenerated evidence"
+      "disposition": "revised by approved correctness fixes, whitespace normalization, or regenerated evidence"
     },
     {
       "path": "platform_docs_server.py",
@@ -621,7 +621,7 @@
         "@@ -2,11 +2,11 @@"
       ],
       "final_sha256": "e2fc2e5e0c48322376f5b09c32ea9c47a7f5a148ef35b2ffc40b87d131a13e7b",
-      "disposition": "revised by approved correctness fixes or regenerated evidence"
+      "disposition": "revised by approved correctness fixes, whitespace normalization, or regenerated evidence"
     },
     {
       "path": "pyproject.toml",
@@ -632,7 +632,7 @@
         "@@ -16,6 +16,9 @@ dependencies = ["
       ],
       "final_sha256": "2c98c6bd4968eae76a53ca26417fbc4fb4ca5f3c401bc9c93eb78036a16868c0",
-      "disposition": "revised by approved correctness fixes or regenerated evidence"
+      "disposition": "revised by approved correctness fixes, whitespace normalization, or regenerated evidence"
     },
     {
       "path": "reports/FIRST_RUN_GUIDE_VALIDATION_REPORT.md",
@@ -740,7 +740,7 @@
       "sha256": "4f99571133fcba3a34f328ea17717ebf83e30348ddcaa21f05d93a45d08532de",
       "hunks": [],
       "final_sha256": "2be19d970028629b846594873fc231e600a7f94eb981935540da29f232c9df51",
-      "disposition": "revised by approved correctness fixes or regenerated evidence"
+      "disposition": "revised by approved correctness fixes, whitespace normalization, or regenerated evidence"
     },
     {
       "path": "scripts/config.py",
@@ -759,8 +759,8 @@
       "exists": true,
       "sha256": "02d6b319216c085c82e816cda48d7263d7fbb50bed415b75772ea8ce785c4c85",
       "hunks": [],
-      "final_sha256": "02d6b319216c085c82e816cda48d7263d7fbb50bed415b75772ea8ce785c4c85",
-      "disposition": "preserved"
+      "final_sha256": "98c03e2098fb1db02714ed29a8bc026a3e7c1df9778b88e8bf88e70e7f2abdf0",
+      "disposition": "revised by approved correctness fixes, whitespace normalization, or regenerated evidence"
     },
     {
       "path": "scripts/download_llms_raw.py",
@@ -775,7 +775,7 @@
         "@@ -165,54 +438,97 @@ async def main():"
       ],
       "final_sha256": "66d3bd6d6e52da6f2a58eee9bd38b45f4250fcb05034d4fe8a0c3573be30ae8b",
-      "disposition": "revised by approved correctness fixes or regenerated evidence"
+      "disposition": "revised by approved correctness fixes, whitespace normalization, or regenerated evidence"
     },
     {
       "path": "scripts/embedding_config.py",
@@ -808,7 +808,7 @@
         "@@ -0,0 +1,193 @@"
       ],
       "final_sha256": "aaf57025e801cfe85371e193c293d9e6adbca8ebbf0cbc5ce3108864e3ec80c4",
-      "disposition": "revised by approved correctness fixes or regenerated evidence"
+      "disposition": "revised by approved correctness fixes, whitespace normalization, or regenerated evidence"
     },
     {
       "path": "scripts/run_pipeline.py",
@@ -818,8 +818,8 @@
       "hunks": [
         "@@ -0,0 +1,576 @@"
       ],
-      "final_sha256": "ec2a8ee6ee1761568da2d26033fcc9f9a3cacf23226703adf7e5ed71d9e808a4",
-      "disposition": "revised by approved correctness fixes or regenerated evidence"
+      "final_sha256": "322537d3b698232dc25364fed829f734b8501fae82436134beffb8c2ffc8f764",
+      "disposition": "revised by approved correctness fixes, whitespace normalization, or regenerated evidence"
     },
     {
       "path": "scripts/skills/README.md",
@@ -916,7 +916,7 @@
         "@@ -376,10 +738,25 @@ def main():"
       ],
       "final_sha256": "b5fb7835c344148abfc9073756f3340e265d1c1b32dbbf855714511d100d62c0",
-      "disposition": "revised by approved correctness fixes or regenerated evidence"
+      "disposition": "revised by approved correctness fixes, whitespace normalization, or regenerated evidence"
     },
     {
       "path": "scripts/sync_to_qdrant.py",
@@ -941,7 +941,7 @@
         "@@ -353,12 +360,13 @@ def main():"
       ],
       "final_sha256": "f73c7cde0b50d08934633c3ff0dd0801a2ef81d0a94e7164fef85f0fc88cc4a9",
-      "disposition": "revised by approved correctness fixes or regenerated evidence"
+      "disposition": "revised by approved correctness fixes, whitespace normalization, or regenerated evidence"
     },
     {
       "path": "test_cloud_deployment.py",
@@ -974,7 +974,7 @@
         "@@ -0,0 +1,453 @@"
       ],
       "final_sha256": "af26dbdb1126893bd1186dcfa7920c8de2d3717b29905820fb6e0ce2908b0b27",
-      "disposition": "revised by approved correctness fixes or regenerated evidence"
+      "disposition": "revised by approved correctness fixes, whitespace normalization, or regenerated evidence"
     },
     {
       "path": "tests/test_cloud_deployment.py",
@@ -1016,7 +1016,7 @@
         "@@ -0,0 +1,531 @@"
       ],
       "final_sha256": "be675fb2b45f2218f7d579da50b0d2ca2608caede555523051306c268a417774",
-      "disposition": "revised by approved correctness fixes or regenerated evidence"
+      "disposition": "revised by approved correctness fixes, whitespace normalization, or regenerated evidence"
     },
     {
       "path": "tests/test_platform_docs_servers.py",
@@ -1025,7 +1025,7 @@
       "sha256": "45400189aeb0b6460912e7f4ffd17dedb359808fcf0a27bd6f81dc245e7058d5",
       "hunks": [],
       "final_sha256": "6dff69d6200acbc90c908036e8edcdaa85d65337a991ce0bb89a850971c34572",
-      "disposition": "revised by approved correctness fixes or regenerated evidence"
+      "disposition": "revised by approved correctness fixes, whitespace normalization, or regenerated evidence"
     },
     {
       "path": "tests/test_refresh_pipeline.py",
@@ -1036,7 +1036,7 @@
         "@@ -0,0 +1,230 @@"
       ],
       "final_sha256": "d1ea6300a50680f9687748cbeadaa750108612bacef184eba58840b2d5ddea8e",
-      "disposition": "revised by approved correctness fixes or regenerated evidence"
+      "disposition": "revised by approved correctness fixes, whitespace normalization, or regenerated evidence"
     },
     {
       "path": "uv.lock",
