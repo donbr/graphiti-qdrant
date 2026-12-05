@@ -14,6 +14,8 @@ This project provides a custom MCP server (`qdrant-docs`) for semantic search ov
 
 ## Quick Start
 
+> **New to graphiti-qdrant?** Start with [FIRST_RUN_GUIDE.md](docs/FIRST_RUN_GUIDE.md) for a complete walkthrough from zero to working MCP server.
+
 ### 1. Setup
 
 ```bash
