@@ -1,0 +1,19 @@
+flowchart LR
+    p0["scripts/run_pipeline.py::run_change_detector:153"]
+    c0_0["[PYTHON, 'scripts/download_llms_raw.py', '--force' if force_download else '--changed-only']"]
+    p0 -. "command candidate" .-> c0_0
+    t0_0_0["scripts/download_llms_raw.py"]
+    c0_0 -. "literal script argument" .-> t0_0_0
+    p1["scripts/run_pipeline.py::run_incremental_processor:191"]
+    c1_0["[PYTHON, 'scripts/split_llms_pages.py', '--with-deltas', '--force' if full else '--changed-only', '--sources', *changed_sources]"]
+    p1 -. "command candidate" .-> c1_0
+    t1_0_0["scripts/split_llms_pages.py"]
+    c1_0 -. "literal script argument" .-> t1_0_0
+    p2["scripts/run_pipeline.py::run_qdrant_sync:269"]
+    c2_0["[PYTHON, 'scripts/sync_to_qdrant.py', '--delta-manifest', delta_manifest_path, '--collection', collection_name, '--embedding-model', embedding_model]"]
+    p2 -. "command candidate" .-> c2_0
+    t2_0_0["scripts/sync_to_qdrant.py"]
+    c2_0 -. "literal script argument" .-> t2_0_0
+    p3["scripts/skills/generate_first_run_guide.py::validate_bash_commands:459"]
+    c3_0["['which', command]"]
+    p3 -. "command candidate" .-> c3_0

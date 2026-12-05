@@ -1,5 +1,10 @@
 # Repository Architecture Documentation
 
+> The narrative below is a December 2025 snapshot. For current, reproducible
+> source facts, see [the generated inventory and overview](generated/overview.md).
+> [Extraction instructions](EXTRACTION.md) describe the AST-based regeneration
+> and freshness checks; no application imports or LLM calls are required.
+
 **Project**: graphiti-qdrant
 **Description**: Semantic documentation search via Qdrant vector store and FastMCP server
 **Generated**: 2025-12-18

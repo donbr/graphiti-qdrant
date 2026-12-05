@@ -1,0 +1,26 @@
+flowchart LR
+    m0["mcp_server.py"]
+    m1["run_http_server.py"]
+    m2["scripts/config.py"]
+    m3["scripts/embedding_config.py"]
+    m4["scripts/models.py"]
+    m5["scripts/refresh_pipeline.py"]
+    m6["scripts/skills/__init__.py"]
+    m7["scripts/skills/download_docs.py"]
+    m8["scripts/skills/process_docs.py"]
+    m9["scripts/skills/sync_docs.py"]
+    m10["scripts/sync_to_qdrant.py"]
+    m11["scripts/test_mcp_server.py"]
+    m12["scripts/upload_to_qdrant.py"]
+    m1 --> m0
+    m5 --> m2
+    m5 --> m4
+    m5 --> m7
+    m5 --> m8
+    m5 --> m9
+    m6 --> m7
+    m6 --> m8
+    m6 --> m9
+    m10 --> m3
+    m11 --> m0
+    m12 --> m3

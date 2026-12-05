@@ -9,6 +9,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Architecture (2026-12-05)
+
+- Extract deterministic AST facts, diagrams, and source discrepancies without importing application code.
+- Check generated evidence in CI and document the five-PR publication procedure.
+
 ### Quality evidence (2026-12-05)
 
 - Version historical corpus counts in a dated baseline with `--baseline` overrides.
