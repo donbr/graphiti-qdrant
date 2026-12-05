@@ -2,11 +2,11 @@
 """
 Platform Docs MCP Server - Semantic search across developer documentation.
 
-This MCP server provides semantic search over 7,400+ documentation pages from
+This MCP server provides semantic search over the configured documentation collection from
 multiple platforms (Anthropic, LangChain, Prefect, FastMCP, McpProtocol,
-PydanticAI, Temporal, Zep) using OpenAI embeddings and Qdrant vector store.
+PydanticAI, GoogleADK, Temporal, Zep) using OpenAI embeddings and Qdrant vector store.
 
-Collection: platform-docs
+Collection: platform-docs (counts vary by refresh)
 """
 
 import os
@@ -90,6 +90,8 @@ def search_docs(query: str, k: int = DEFAULT_K, source: Optional[str] = None) ->
         Formatted search results with titles, sources, URLs, and content previews
     """
     # Validate k parameter
+    if not query.strip():
+        return "Error during search: query must not be empty"
     k = max(1, min(k, 20))  # Clamp between 1 and 20
 
     try:

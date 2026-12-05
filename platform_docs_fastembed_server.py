@@ -2,10 +2,10 @@
 """
 Platform Docs MCP Server (FastEmbed) - Free semantic search across developer documentation.
 
-This MCP server provides semantic search over documentation pages using
+This MCP server provides semantic search over the configured documentation collection using
 FastEmbed embeddings (BAAI/bge-small-en-v1.5) - completely free, no OpenAI API key needed!
 
-Collection: platform-docs-fastembed
+Collection: platform-docs-fastembed (counts vary by refresh)
 """
 
 import os
@@ -80,6 +80,8 @@ def search_docs(query: str, k: int = DEFAULT_K, source: Optional[str] = None) ->
     Returns:
         Formatted search results with titles, sources, URLs, and content previews
     """
+    if not query.strip():
+        return "Error during search: query must not be empty"
     k = max(1, min(k, 20))
 
     try:

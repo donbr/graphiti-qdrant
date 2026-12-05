@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "observed_at": "2026-02-26",
+  "description": "Historical local corpus observation; not a live coverage guarantee.",
+  "sources": {
+    "Anthropic": 545,
+    "FastMCP": 305,
+    "GoogleADK": 302,
+    "LangChain": 708,
+    "McpProtocol": 83,
+    "Prefect": 781,
+    "PydanticAI": 134,
+    "Temporal": 2163,
+    "Zep": 62
+  },
+  "total": 5083
+}
