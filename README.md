@@ -68,8 +68,7 @@ uv run python test_http_local.py  # Terminal 2
 │   └── test_mcp_server.py     # In-memory tests
 ├── test_http_local.py         # HTTP transport tests
 ├── scripts/                   # Data pipeline scripts
-├── docs/
-│   └── fastmcp-promotion/     # FastMCP Cloud promotion strategy
+├── docs/                      # Guides and architecture notes
 └── data/                      # Documentation processing pipeline
     ├── raw/                   # Downloaded llms.txt files
     ├── interim/pages/         # Split pages (2,670 JSON files)
@@ -80,7 +79,6 @@ uv run python test_http_local.py  # Terminal 2
 
 - **[MCP-SETUP.md](MCP-SETUP.md)** - MCP server reference guide
 - **[docs/VECTOR_DB_REFRESH_GUIDE.md](docs/VECTOR_DB_REFRESH_GUIDE.md)** - Best practices for dropping/replacing vector database content
-- **[docs/fastmcp-promotion/](docs/fastmcp-promotion/)** - FastMCP Cloud promotion strategy
 - **[.env.example](.env.example)** - Environment variable template
 
 ## Environment Variables

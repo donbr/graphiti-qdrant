@@ -29,7 +29,6 @@ subprocess command candidates, source URLs, extraction lists, and embedding sett
 | [scripts/skills/download_docs.py](../../scripts/skills/download_docs.py) | 2 |  | 0 |
 | [scripts/skills/generate_first_run_guide.py](../../scripts/skills/generate_first_run_guide.py) | 16 |  | 3 |
 | [scripts/skills/process_docs.py](../../scripts/skills/process_docs.py) | 7 |  | 0 |
-| [scripts/skills/review_team_orchestrator.py](../../scripts/skills/review_team_orchestrator.py) | 7 |  | 3 |
 | [scripts/skills/sync_docs.py](../../scripts/skills/sync_docs.py) | 2 |  | 0 |
 | [scripts/split_llms_pages.py](../../scripts/split_llms_pages.py) | 10 |  | 4 |
 | [scripts/sync_to_qdrant.py](../../scripts/sync_to_qdrant.py) | 8 |  | 5 |

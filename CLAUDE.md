@@ -454,7 +454,7 @@ uv run python scripts/run_pipeline.py --mode incremental
    - 7 tests covering: connectivity, tools, search, performance, errors
    - Performance target: < 5.0s response time
 
-**Important**: Run tests before making changes to MCP server code. See `docs/fastmcp-promotion/WEEK1_TESTING_SUMMARY.md` for baseline metrics.
+**Important**: Run tests before making changes to MCP server code.
 
 ## Related Documentation
 - **[FIRST_RUN_GUIDE.md](docs/FIRST_RUN_GUIDE.md)** - Complete walkthrough from zero to working MCP server
@@ -464,7 +464,6 @@ uv run python scripts/run_pipeline.py --mode incremental
 - **[NEXT_STEPS.md](NEXT_STEPS.md)** - Platform docs research insights and embedding model comparison
 - **[MCP-SETUP.md](MCP-SETUP.md)** - Comprehensive MCP server reference
 - **[docs/VECTOR_DB_REFRESH_GUIDE.md](docs/VECTOR_DB_REFRESH_GUIDE.md)** - Best practices for dropping/replacing vector database content
-- **[docs/fastmcp-promotion/](docs/fastmcp-promotion/)** - FastMCP Cloud promotion strategy
 - **[.env.example](.env.example)** - Environment variable template with security guidance
 
 **Incremental Pipeline Skills**:

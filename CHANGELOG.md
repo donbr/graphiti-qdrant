@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Removed (2026-12-05)
+- Stale material (still available in git history): `docs/archive/migration-nov-2024/`, `docs/fastmcp-promotion/`, `docs/publication/`, `docs/PR_PUBLICATION_PLAN.md`, committed `reports/` output.
+- The unwired `skill-reviewer` modules and `scripts/skills/review_team_orchestrator.py`; `reports/` is now gitignored. The first-run-guide generator treats the review report as optional.
+
 ### Architecture (2026-12-05)
 
 - Extract deterministic AST facts, diagrams, and source discrepancies without importing application code.

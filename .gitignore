@@ -17,6 +17,9 @@ logs/
 
 ra_*/
 
+# Reports
+reports/
+
 # Removed components (prevent re-adding)
 .archive/
 main.py
