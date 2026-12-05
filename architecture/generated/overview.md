@@ -37,8 +37,6 @@ subprocess command candidates, source URLs, extraction lists, and embedding sett
 | [scripts/upload_to_qdrant.py](../../scripts/upload_to_qdrant.py) | 8 |  | 6 |
 | [scripts/upload_to_qdrant_fastembed.py](../../scripts/upload_to_qdrant_fastembed.py) | 9 |  | 5 |
 | [scripts/validate_qdrant.py](../../scripts/validate_qdrant.py) | 8 |  | 0 |
-| [test_cloud_deployment.py](../../test_cloud_deployment.py) | 14 |  | 0 |
-| [test_http_local.py](../../test_http_local.py) | 16 |  | 0 |
 
 ## Direct local imports
 
