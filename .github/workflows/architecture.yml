@@ -1,0 +1,19 @@
+name: Architecture evidence
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  architecture:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check generated architecture evidence
+        run: python3 scripts/document_architecture.py check
+      - name: Test offline extraction
+        run: python3 -m unittest discover -s tests -p test_document_architecture.py -v
