@@ -42,8 +42,6 @@ This repository contains **three separate MCP servers** with different capabilit
 - **Performance**: Better at matching literal query intent for practical tutorials
 - **Use Case**: Cost-effective alternative with different ranking characteristics
 
-**See `NEXT_STEPS.md` for embedding model comparison insights.**
-
 ## Environment Setup
 
 This project uses `uv` for dependency management and Python 3.11+.
@@ -461,7 +459,6 @@ uv run python scripts/run_pipeline.py --mode incremental
 - **[SKILL_INTEGRATION_GUIDE.md](docs/SKILL_INTEGRATION_GUIDE.md)** - How incremental pipeline skills work together
 
 - **[README.md](README.md)** - Project overview and quick start
-- **[NEXT_STEPS.md](NEXT_STEPS.md)** - Platform docs research insights and embedding model comparison
 - **[MCP-SETUP.md](MCP-SETUP.md)** - Comprehensive MCP server reference
 - **[docs/VECTOR_DB_REFRESH_GUIDE.md](docs/VECTOR_DB_REFRESH_GUIDE.md)** - Best practices for dropping/replacing vector database content
 - **[.env.example](.env.example)** - Environment variable template with security guidance

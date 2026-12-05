@@ -124,7 +124,6 @@ nano ~/.claude.json
 | **Best For** | Conceptual queries | Literal/practical queries |
 | **Quality** | Excellent semantic understanding | Good, different ranking |
 
-**See [NEXT_STEPS.md](../NEXT_STEPS.md) for detailed embedding model comparison.**
 
 ---
 

@@ -6,7 +6,6 @@ This directory contains scripts for uploading documentation pages to Qdrant Clou
 
 - **`upload_to_qdrant.py`** - Main upload script
 - **`embedding_config.py`** - OpenAI embedding configuration
-- **`langchain-qdrant-notes.md`** - Reference documentation
 
 ## Prerequisites
 

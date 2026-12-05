@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Removed (2026-12-05)
 - Stale material (still available in git history): `docs/archive/migration-nov-2024/`, `docs/fastmcp-promotion/`, `docs/publication/`, `docs/PR_PUBLICATION_PLAN.md`, committed `reports/` output.
+- One-off audits and personal setup material: `docs/VALIDATION_REPORT.md`, `docs/SECURITY_AUDIT_REPORT.md`, `docs/WHERE_ARE_MCP_CONFIGS.md`, `NEXT_STEPS.md`, `scripts/langchain-qdrant-notes.md`, `scripts/fix_all_qdrant_configs.sh`, `scripts/add_to_claude_code*.sh` (docs now show the equivalent `claude mcp add` command).
 - The unwired `skill-reviewer` modules and `scripts/skills/review_team_orchestrator.py`; `reports/` is now gitignored. The first-run-guide generator treats the review report as optional.
 
 ### Architecture (2026-12-05)
