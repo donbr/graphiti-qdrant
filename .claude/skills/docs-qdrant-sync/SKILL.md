@@ -480,23 +480,6 @@ def sync_deltas_to_qdrant(
    - Lower latency for batch operations
    - Built-in connection pooling
 
-6. **FastEmbed `passage_embed()` for indexing** (Context7 / fastembed docs)
-   - BAAI/bge models have *distinct* preprocessing for documents vs queries
-   - At index time: `list(model.passage_embed(texts))` adds "passage:" prefix for better retrieval
-   - At query time: `model.query_embed(query)` — different preprocessing, different prefix
-   - Using generic `embed()` for both loses this quality boost
-   - Currently the MCP servers use LangChain's `FastEmbedEmbeddings` which wraps `embed()` — candidate for improvement
-
-7. **FastEmbed parallel batching** (Context7 / fastembed docs)
-   - Full-refresh uploads can use: `model.embed(corpus, batch_size=256, parallel=4)`
-   - `parallel=0` uses all CPU cores (data-parallel across worker processes)
-   - Significant speedup for 5,000+ document corpus
-
-8. **`upload_collection()` for bulk loads** (Context7 / qdrant-client docs)
-   - For full rebuilds: `client.upload_collection(name, vectors=docs, ids=ids, payload=payload)`
-   - Handles internal batching; less boilerplate than manual batch loops
-   - Individual upsert loops still preferred for incremental syncs (fine-grained control)
-
 ## CLI Usage
 
 ```bash
@@ -540,3 +523,8 @@ uv run python scripts/sync_to_qdrant.py --verify-only
 ### Publication correctness contract (2026-12-05)
 
 The executable pipeline requires fresh, valid manifests from this invocation. Failed downloads are reported separately and never select cached raw inputs. Full mode processes every usable source without recreating collections; incremental mode selects changed usable sources. Synchronization includes deletions and preserves the originally detected deltas. Partial completion retains failure details in operational reports. Use `python -m pytest` for offline verification; service checks require `--live`.
+
+
+### General uploader
+
+`uv run python scripts/upload_to_qdrant.py --embedding-model fastembed --collection platform-docs-fastembed --dry-run` validates existing collection dimensions without initializing embeddings or uploading. OpenAI requires 1536 dimensions; FastEmbed requires 384. The existing default collection remains `llms-full-silver`; select a compatible collection explicitly. Named vectors and non-cosine vectors are rejected. Collections are never recreated automatically. Hidden directories, hash files, and manifests are excluded from document loading.

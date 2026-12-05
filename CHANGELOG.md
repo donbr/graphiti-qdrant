@@ -9,6 +9,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Uploader (2026-12-05)
+
+- Select OpenAI or FastEmbed, validate collection vectors before initialization (also in dry runs), and skip hidden files/directories.
+- Preserve existing collection names and data; record the selected model in upload manifests.
+
 ### Publication reliability and documentation (2026-12-05)
 
 - Require fresh manifests, usable-source isolation, deletion synchronization, and original delta preservation.
