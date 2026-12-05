@@ -1,0 +1,162 @@
+[
+  {
+    "baseRefName": "test/platform-docs-quality",
+    "headRefName": "feat/deterministic-architecture",
+    "headRefOid": "f6a5e1dcb8d755e45f9aaef37aa8c1cea1f2c6b5",
+    "isDraft": false,
+    "number": 13,
+    "statusCheckRollup": [
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T21:18:42Z",
+        "conclusion": "FAILURE",
+        "detailsUrl": "https://github.com/donbr/graphiti-qdrant/actions/runs/47570388127/job/145831631161",
+        "name": "claude-review",
+        "startedAt": "2026-12-05T21:18:15Z",
+        "status": "COMPLETED",
+        "workflowName": "Claude Code Review"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T21:18:44Z",
+        "conclusion": "FAILURE",
+        "detailsUrl": "https://github.com/donbr/graphiti-qdrant/actions/runs/47570388740/job/145831633185",
+        "name": "claude-review",
+        "startedAt": "2026-12-05T21:18:16Z",
+        "status": "COMPLETED",
+        "workflowName": "Claude Code Review"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T21:18:21Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/donbr/graphiti-qdrant/actions/runs/47570388152/job/145831631479",
+        "name": "architecture",
+        "startedAt": "2026-12-05T21:18:15Z",
+        "status": "COMPLETED",
+        "workflowName": "Architecture evidence"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T21:18:20Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/donbr/graphiti-qdrant/actions/runs/47570388800/job/145831633445",
+        "name": "architecture",
+        "startedAt": "2026-12-05T21:18:15Z",
+        "status": "COMPLETED",
+        "workflowName": "Architecture evidence"
+      }
+    ],
+    "url": "https://github.com/donbr/graphiti-qdrant/pull/13"
+  },
+  {
+    "baseRefName": "feat/fastembed-uploader",
+    "headRefName": "test/platform-docs-quality",
+    "headRefOid": "9d48e2c634e994d01ea2ab20fcd197727b5805fc",
+    "isDraft": false,
+    "number": 12,
+    "statusCheckRollup": [
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T21:18:49Z",
+        "conclusion": "FAILURE",
+        "detailsUrl": "https://github.com/donbr/graphiti-qdrant/actions/runs/47570389595/job/145831636081",
+        "name": "claude-review",
+        "startedAt": "2026-12-05T21:18:16Z",
+        "status": "COMPLETED",
+        "workflowName": "Claude Code Review"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T21:18:49Z",
+        "conclusion": "FAILURE",
+        "detailsUrl": "https://github.com/donbr/graphiti-qdrant/actions/runs/47570390057/job/145831637543",
+        "name": "claude-review",
+        "startedAt": "2026-12-05T21:18:17Z",
+        "status": "COMPLETED",
+        "workflowName": "Claude Code Review"
+      }
+    ],
+    "url": "https://github.com/donbr/graphiti-qdrant/pull/12"
+  },
+  {
+    "baseRefName": "feat/documentation-workflows",
+    "headRefName": "feat/fastembed-uploader",
+    "headRefOid": "355b6c5046ede7e936cdd5d901654bcf0855f5e1",
+    "isDraft": false,
+    "number": 11,
+    "statusCheckRollup": [
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T21:18:39Z",
+        "conclusion": "FAILURE",
+        "detailsUrl": "https://github.com/donbr/graphiti-qdrant/actions/runs/47570389071/job/145831633865",
+        "name": "claude-review",
+        "startedAt": "2026-12-05T21:18:16Z",
+        "status": "COMPLETED",
+        "workflowName": "Claude Code Review"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T21:18:46Z",
+        "conclusion": "FAILURE",
+        "detailsUrl": "https://github.com/donbr/graphiti-qdrant/actions/runs/47570390060/job/145831637600",
+        "name": "claude-review",
+        "startedAt": "2026-12-05T21:18:17Z",
+        "status": "COMPLETED",
+        "workflowName": "Claude Code Review"
+      }
+    ],
+    "url": "https://github.com/donbr/graphiti-qdrant/pull/11"
+  },
+  {
+    "baseRefName": "fix/pipeline-reliability",
+    "headRefName": "feat/documentation-workflows",
+    "headRefOid": "7198be412dbaca4acba196b2b6c359b12ee7791a",
+    "isDraft": false,
+    "number": 10,
+    "statusCheckRollup": [
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T21:18:45Z",
+        "conclusion": "FAILURE",
+        "detailsUrl": "https://github.com/donbr/graphiti-qdrant/actions/runs/47570389532/job/145831636025",
+        "name": "claude-review",
+        "startedAt": "2026-12-05T21:18:17Z",
+        "status": "COMPLETED",
+        "workflowName": "Claude Code Review"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T21:18:36Z",
+        "conclusion": "FAILURE",
+        "detailsUrl": "https://github.com/donbr/graphiti-qdrant/actions/runs/47570390161/job/145831637787",
+        "name": "claude-review",
+        "startedAt": "2026-12-05T21:18:16Z",
+        "status": "COMPLETED",
+        "workflowName": "Claude Code Review"
+      }
+    ],
+    "url": "https://github.com/donbr/graphiti-qdrant/pull/10"
+  },
+  {
+    "baseRefName": "main",
+    "headRefName": "fix/pipeline-reliability",
+    "headRefOid": "a2edf0fe45c320bd4db24d23fc413e9d54412f2b",
+    "isDraft": false,
+    "number": 9,
+    "statusCheckRollup": [
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T21:18:42Z",
+        "conclusion": "FAILURE",
+        "detailsUrl": "https://github.com/donbr/graphiti-qdrant/actions/runs/47570389168/job/145831634598",
+        "name": "claude-review",
+        "startedAt": "2026-12-05T21:18:16Z",
+        "status": "COMPLETED",
+        "workflowName": "Claude Code Review"
+      }
+    ],
+    "url": "https://github.com/donbr/graphiti-qdrant/pull/9"
+  }
+]

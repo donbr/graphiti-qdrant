@@ -31,7 +31,7 @@ Always review against the immediate base. Merge in numeric order; retarget downs
 | 2 | `feat/documentation-workflows` | `fix/pipeline-reliability` | [#10](https://github.com/donbr/graphiti-qdrant/pull/10) | `7198be412dbaca4acba196b2b6c359b12ee7791a` |
 | 3 | `feat/fastembed-uploader` | `feat/documentation-workflows` | [#11](https://github.com/donbr/graphiti-qdrant/pull/11) | `355b6c5046ede7e936cdd5d901654bcf0855f5e1` |
 | 4 | `test/platform-docs-quality` | `feat/fastembed-uploader` | [#12](https://github.com/donbr/graphiti-qdrant/pull/12) | `9d48e2c634e994d01ea2ab20fcd197727b5805fc` |
-| 5 | `feat/deterministic-architecture` | `test/platform-docs-quality` | [#13](https://github.com/donbr/graphiti-qdrant/pull/13) | `887cda546e2bb0ce36dccab6afc74fb07b9a0b71` |
+| 5 | `feat/deterministic-architecture` | `test/platform-docs-quality` | [#13](https://github.com/donbr/graphiti-qdrant/pull/13) | `f6a5e1dcb8d755e45f9aaef37aa8c1cea1f2c6b5` |
 
 PR 5 implementation head identifies the source/evidence revision before this publication record is appended. Its final record commit is resolvable from the PR head and is included in the final handoff; a Git commit cannot embed its own hash.
 
@@ -59,10 +59,12 @@ PR 5 implementation head identifies the source/evidence revision before this pub
 
 All five PRs are open and non-draft with the explicit bases above. Branches were pushed without force; main was not pushed, merged, or changed. Follow-up fixes were propagated through the stack with ordinary merges so published history was never rewritten.
 
-Architecture CI passed on PR 13: [run 47570022519](https://github.com/donbr/graphiti-qdrant/actions/runs/47570022519). A final source/evidence update is rechecked after publication.
+Architecture CI passed on PR 13: [run 47570022519](https://github.com/donbr/graphiti-qdrant/actions/runs/47570022519). The final source/evidence revision `f6a5e1dcb8d755e45f9aaef37aa8c1cea1f2c6b5` also passed [run 47570388800](https://github.com/donbr/graphiti-qdrant/actions/runs/47570388800) (duplicate triggered run 47570388152 passed too). The concluding record commit changes only publication documentation; its final SHA is in the PR description and handoff.
 
 The existing **Claude Code Review** workflow failed on all five initial PR runs, independently of the passing architecture job. Job logs show Claude initializing, returning `is_error:true` with one turn and zero recorded model usage, then `Claude execution failed: result is_error:true`; they expose no code-specific findings or detailed service error. The underlying authentication/service cause cannot be determined from the available logs, and no execution-output artifact was uploaded. This is recorded separately as an external review-service failure; credentials and the existing review workflow were not modified.
 
 Initial failed review runs: [PR 9](https://github.com/donbr/graphiti-qdrant/actions/runs/47569936670), [PR 10](https://github.com/donbr/graphiti-qdrant/actions/runs/47569975742), [PR 11](https://github.com/donbr/graphiti-qdrant/actions/runs/47569978851), [PR 12](https://github.com/donbr/graphiti-qdrant/actions/runs/47569981507), [PR 13](https://github.com/donbr/graphiti-qdrant/actions/runs/47570022450).
 
 Final recovery audit: the original checkout's binary working-tree patch is byte-identical to the saved patch, and its original untracked file set/content remains intact. Every original nonexcluded changed path occurs in the published stack. Source failures from all-source download failure remain in operational results. All five immediate-base diffs pass whitespace checks, including generated files and deletions.
+
+Final observed workflow results and exact PR heads before this documentation-only receipt commit are saved in [ci-observations.json](publication/ci-observations.json). All initial and final Claude review runs failed with the same execution-service symptom; the architecture checks passed. The receipt preserves full SHAs and run links.
