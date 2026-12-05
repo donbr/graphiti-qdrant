@@ -151,6 +151,7 @@ def run_change_detector(force_download: bool = False) -> dict:
     path.unlink(missing_ok=True)
     cmd = [PYTHON, "scripts/download_llms_raw.py", "--force" if force_download else "--changed-only"]
     result = subprocess.run(cmd, capture_output=True, text=True)
+    manifest = {}
     try:
         manifest = json.loads(path.read_text())
         changed = manifest["changed_sources"]
@@ -168,6 +169,7 @@ def run_change_detector(force_download: bool = False) -> dict:
                 "unchanged_sources": len(unchanged), "total_sources": manifest["total_sources"]}
     except (OSError, ValueError, KeyError, TypeError) as error:
         return {"exit_code": 1, "error": str(error), "stderr": result.stderr,
+                "failed_sources": manifest.get("failed_sources", []) if isinstance(manifest, dict) else [],
                 "changed_sources": [], "total_sources": 0}
 
 
