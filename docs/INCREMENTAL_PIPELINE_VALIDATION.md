@@ -18,7 +18,7 @@
 - **Phase 6 (End-to-End)**: ⏸️ PENDING
 
 ### Critical Findings
-- ✅ All unit tests pass successfully  
+- ✅ All unit tests pass successfully
 - 🐛 **2 bugs discovered and fixed** in `download_llms_raw.py`
 - ✅ Change detection working correctly
 - ✅ HTTP header caching functional (.etag, .last-modified, .sha256)
@@ -113,7 +113,7 @@ uv run pytest tests/test_incremental_pipeline.py -v
 **Fix**: Updated function signature to `get_embeddings(model_type: str = "openai")`
 **Status**: ✅ Fixed
 
-#### Bug #5: Delta manifest timing issue  
+#### Bug #5: Delta manifest timing issue
 **File**: `scripts/split_llms_pages.py:721`
 **Severity**: MEDIUM (incorrect reporting)
 **Issue**: Delta manifest regenerated AFTER content-hashes updated, showing 0 changes
