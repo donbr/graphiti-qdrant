@@ -63,23 +63,39 @@ def init_qdrant_client() -> QdrantClient:
     )
 
 
-def create_collection(client: QdrantClient, collection_name: str) -> None:
+def validate_collection(client: QdrantClient, collection_name: str, embedding_dimension: int) -> bool:
+    """Validate the supported unnamed dense cosine vector without mutating it."""
+    if not client.collection_exists(collection_name):
+        return False
+    vectors = client.get_collection(collection_name).config.params.vectors
+    if not isinstance(vectors, VectorParams):
+        raise ValueError(f"Collection '{collection_name}' uses an unsupported vector configuration. "
+                         "Choose a collection with one unnamed dense cosine vector.")
+    if vectors.size != embedding_dimension or vectors.distance != Distance.COSINE:
+        raise ValueError(f"Collection '{collection_name}' has dimension {vectors.size} and distance {vectors.distance}; "
+                         f"selected embeddings require dimension {embedding_dimension} and Cosine. "
+                         "Choose a compatible collection or a different embedding model. Existing data is preserved.")
+    return True
+
+
+def create_collection(client: QdrantClient, collection_name: str, embedding_dimension: int = EMBEDDING_DIMENSION) -> None:
     """
     Create Qdrant collection if it doesn't exist.
 
     Args:
         client: Qdrant client instance
         collection_name: Name of the collection to create
+        embedding_dimension: Vector dimension size
     """
-    if client.collection_exists(collection_name):
+    if validate_collection(client, collection_name, embedding_dimension):
         print(f"✓ Collection '{collection_name}' already exists")
         return
 
-    print(f"Creating collection '{collection_name}'...")
+    print(f"Creating collection '{collection_name}' (dim={embedding_dimension})...")
     client.create_collection(
         collection_name=collection_name,
         vectors_config=VectorParams(
-            size=EMBEDDING_DIMENSION,
+            size=embedding_dimension,
             distance=Distance.COSINE,
             on_disk=True,  # Store vectors on disk to save RAM
         ),
@@ -119,7 +135,7 @@ def load_documents(
     print(f"\nLoading documents from {pages_dir}...")
 
     for source_dir in sorted(pages_dir.iterdir()):
-        if not source_dir.is_dir():
+        if not source_dir.is_dir() or source_dir.name.startswith("."):
             continue
 
         source_name = source_dir.name
@@ -133,7 +149,7 @@ def load_documents(
             print(f"  Warning: {source_name} not found in manifest")
             continue
 
-        json_files = [f for f in source_dir.glob("*.json") if f.name != "manifest.json"]
+        json_files = [f for f in source_dir.glob("*.json") if f.name != "manifest.json" and not f.name.startswith(".")]
         print(f"  Loading {len(json_files)} documents from {source_name}...")
 
         for json_file in json_files:
@@ -283,6 +299,7 @@ def save_upload_manifest(
     total_count: int,
     collection_name: str,
     sources: List[str],
+    embedding_model: str = "openai",
 ) -> None:
     """
     Save upload metadata for tracking.
@@ -300,8 +317,8 @@ def save_upload_manifest(
         "documents_uploaded": uploaded_count,
         "documents_total": total_count,
         "sources": sources,
-        "embedding_model": "text-embedding-3-small",
-        "embedding_dimension": EMBEDDING_DIMENSION,
+        "embedding_model": "BAAI/bge-small-en-v1.5" if embedding_model == "fastembed" else "text-embedding-3-small",
+        "embedding_dimension": 384 if embedding_model == "fastembed" else EMBEDDING_DIMENSION,
     }
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
@@ -342,6 +359,12 @@ def main():
         default=COLLECTION_NAME,
         help=f"Qdrant collection name (default: {COLLECTION_NAME})",
     )
+    parser.add_argument(
+        "--embedding-model",
+        choices=["openai", "fastembed"],
+        default="openai",
+        help="Embedding model to use (default: openai)",
+    )
 
     args = parser.parse_args()
 
@@ -353,12 +376,15 @@ def main():
         # Initialize clients
         print("\nInitializing clients...")
         client = init_qdrant_client()
-        embeddings = get_embeddings()
-        print("✓ Clients initialized")
+        embed_dim = 384 if args.embedding_model == "fastembed" else EMBEDDING_DIMENSION
+        validate_collection(client, args.collection, embed_dim)
+        embeddings = None if args.dry_run else get_embeddings(model_type=args.embedding_model)
+        print(f"✓ Collection validated (embedding: {args.embedding_model})")
 
         # Create collection
+        embed_dim = 384 if args.embedding_model == "fastembed" else EMBEDDING_DIMENSION
         if not args.dry_run:
-            create_collection(client, args.collection)
+            create_collection(client, args.collection, embedding_dimension=embed_dim)
 
         # Load documents
         documents = load_documents(
@@ -391,6 +417,7 @@ def main():
                 len(documents),
                 args.collection,
                 sources,
+                embedding_model=args.embedding_model,
             )
 
         print("\n" + "=" * 70)
