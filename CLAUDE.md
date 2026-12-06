@@ -1,5 +1,8 @@
 # CLAUDE.md
 
+> **STOP — SUPERSEDED REPOSITORY**: This repository (`donbr/graphiti-qdrant`) has been **superseded by `donbr/platform-docs`** (local path: `/home/donbr/platform-docs`).
+> Do **not** apply new features, ETL updates, or `platform-docs` / `platform-docs-free` MCP server changes here. Direct all active work to `/home/donbr/platform-docs`.
+
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
 ## Project Overview
