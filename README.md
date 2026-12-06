@@ -1,5 +1,9 @@
 # graphiti-qdrant
 
+> [!WARNING]
+> **Superseded by [`donbr/platform-docs`](https://github.com/donbr/platform-docs)** (local path: `/home/donbr/platform-docs`).
+> This repository is archived/legacy. Do not make new ETL, Qdrant collection, or `platform-docs` / `platform-docs-free` MCP server changes here—apply all active development to `donbr/platform-docs`.
+
 Semantic documentation search via Qdrant vector store and FastMCP server.
 
 ## Overview
